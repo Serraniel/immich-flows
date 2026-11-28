@@ -41,6 +41,7 @@ type Dir struct {
 	entries []Entry
 	byID    map[string]*flow.Flow
 	sum     [32]byte
+	loaded  bool
 }
 
 // NewDir returns a Dir. Call Load once, then Watch.
@@ -88,7 +89,7 @@ func (d *Dir) Load() error {
 		return err
 	}
 	d.mu.RLock()
-	same := sum == d.sum && d.entries != nil
+	same := d.loaded && sum == d.sum
 	d.mu.RUnlock()
 	if same {
 		return nil
@@ -122,7 +123,7 @@ func (d *Dir) Load() error {
 	}
 
 	d.mu.Lock()
-	d.entries, d.byID, d.sum = entries, byID, sum
+	d.entries, d.byID, d.sum, d.loaded = entries, byID, sum, true
 	d.mu.Unlock()
 	d.log.Info("flows loaded", "dir", d.dir, "valid", len(byID), "invalid", len(entries)-len(byID))
 	return nil
