@@ -40,10 +40,13 @@ func Run(ctx context.Context, cfg *config.Config, log *slog.Logger, version stri
 	dbPath := filepath.Join(cfg.DataDir, "immich-flows.db")
 	dbMon := store.NewMonitor(dbPath, log)
 	dbError := func(error) {}
+	log.Info("opening database", "version", version, "path", dbPath, "check", cfg.DBRepair)
 	if cfg.DBRepair {
+		start := time.Now()
 		if err := store.Check(ctx, dbPath, log); err != nil {
 			return err
 		}
+		log.Info("database checked", "took", time.Since(start).Round(time.Millisecond))
 		dbError = dbMon.Observe
 	}
 	db, err := store.Open(ctx, dbPath)
