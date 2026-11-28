@@ -73,6 +73,19 @@ func TestMissingDir(t *testing.T) {
 	}
 }
 
+func TestLoadUnchangedEmptyDir(t *testing.T) {
+	var logs strings.Builder
+	d := NewDir(t.TempDir(), nil, slog.New(slog.NewTextHandler(&logs, nil)))
+	for range 2 {
+		if err := d.Load(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if n := strings.Count(logs.String(), "flows loaded"); n != 1 {
+		t.Errorf("loaded %d times, want 1", n)
+	}
+}
+
 func TestWatchReloads(t *testing.T) {
 	dir := t.TempDir()
 	write(t, dir, "a.yaml", flowYAML("a"))
