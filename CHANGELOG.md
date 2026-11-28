@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.2](https://github.com/Serraniel/immich-flows/compare/v0.2.1...v0.2.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* **deps:** bump @xyflow/svelte in /web in the web group ([#120](https://github.com/Serraniel/immich-flows/issues/120)) ([e9e4a48](https://github.com/Serraniel/immich-flows/commit/e9e4a48616cd3758a455287113dcac7bac4b4fac))
+* **flows:** do not reload an empty flows directory every 2 seconds ([#123](https://github.com/Serraniel/immich-flows/issues/123)) ([647e818](https://github.com/Serraniel/immich-flows/commit/647e81817a9aab1ea006c6c06e569d7dd459e62b))
+* log before the startup database check ([#122](https://github.com/Serraniel/immich-flows/issues/122)) ([4e848dc](https://github.com/Serraniel/immich-flows/commit/4e848dc4ede5110ba191cf0e60fb53547e0d81e2))
+
 ## [0.2.1](https://github.com/Serraniel/immich-flows/compare/v0.2.0...v0.2.1) (2026-11-25)
 
 
