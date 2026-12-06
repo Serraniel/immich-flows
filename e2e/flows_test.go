@@ -190,14 +190,21 @@ func TestRunHistory(t *testing.T) {
 		Status  string `json:"status"`
 		Steps   []step `json:"steps"`
 	}
+	// The run is recorded as finished shortly after its last step has tagged the asset.
 	var runs []run
-	if s := c.json(http.MethodGet, "/_flows/api/runs?flow=e2e-service-tags&status=success", nil, &runs); s != http.StatusOK {
-		t.Fatalf("list: %d", s)
-	}
 	var mine *run
-	for i := range runs {
-		if runs[i].AssetID == id {
-			mine = &runs[i]
+	for deadline := time.Now().Add(30 * time.Second); mine == nil && time.Now().Before(deadline); {
+		runs = nil
+		if s := c.json(http.MethodGet, "/_flows/api/runs?flow=e2e-service-tags&status=success", nil, &runs); s != http.StatusOK {
+			t.Fatalf("list: %d", s)
+		}
+		for i := range runs {
+			if runs[i].AssetID == id {
+				mine = &runs[i]
+			}
+		}
+		if mine == nil {
+			time.Sleep(250 * time.Millisecond)
 		}
 	}
 	if mine == nil {
