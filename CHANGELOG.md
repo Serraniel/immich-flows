@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3](https://github.com/Serraniel/immich-flows/compare/v0.2.2...v0.2.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** bump modernc.org/sqlite from 1.63.0 to 1.64.0 in the go group ([#125](https://github.com/Serraniel/immich-flows/issues/125)) ([9f18abf](https://github.com/Serraniel/immich-flows/commit/9f18abf09b7a1652430bc154537e9e9288dc129e))
+* **deps:** bump the web group in /web with 3 updates ([#126](https://github.com/Serraniel/immich-flows/issues/126)) ([48c65af](https://github.com/Serraniel/immich-flows/commit/48c65af5d4410e44d259009bde819a777e568c06))
+
 ## [0.2.2](https://github.com/Serraniel/immich-flows/compare/v0.2.1...v0.2.2) (2026-11-28)
 
 
