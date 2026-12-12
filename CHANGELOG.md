@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/Serraniel/immich-flows/compare/v0.2.3...v0.2.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/oapi-codegen/runtime from 1.9.1 to 1.10.0 in the go group ([#134](https://github.com/Serraniel/immich-flows/issues/134)) ([4593192](https://github.com/Serraniel/immich-flows/commit/459319234eca4bbc3a610bde88910d87f3cee561))
+
 ## [0.2.3](https://github.com/Serraniel/immich-flows/compare/v0.2.2...v0.2.3) (2026-12-10)
 
 
