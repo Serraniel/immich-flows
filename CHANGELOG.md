@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.5](https://github.com/Serraniel/immich-flows/compare/v0.2.4...v0.2.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/expr-lang/expr from 1.18.1 to 1.18.2 (security) ([#142](https://github.com/Serraniel/immich-flows/issues/142)) ([91e1461](https://github.com/Serraniel/immich-flows/commit/91e1461975e0e95b805d02f9dce5532711d1f7be))
+* **deps:** bump the web group in /web with 5 updates ([#139](https://github.com/Serraniel/immich-flows/issues/139)) ([5a88cba](https://github.com/Serraniel/immich-flows/commit/5a88cbaebc318a67c21084612a65cc3986c2cd15))
+
 ## [0.2.4](https://github.com/Serraniel/immich-flows/compare/v0.2.3...v0.2.4) (2026-12-13)
 
 
