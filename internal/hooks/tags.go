@@ -67,37 +67,40 @@ func Tags(d Deps) []proxy.Hook {
 		}
 	}
 
-	bulk := proxy.Hook{
-		Route: "PUT /api/tags/assets",
-		Pre: func(ctx context.Context, ex *proxy.Exchange) error {
-			if !d.wants(events.TagAssigned) {
+	bulk := func(route, typ string) proxy.Hook {
+		return proxy.Hook{
+			Route: route,
+			Pre: func(ctx context.Context, ex *proxy.Exchange) error {
+				if !d.wants(typ) {
+					return nil
+				}
+				var body struct {
+					TagIDs   []string `json:"tagIds"`
+					AssetIDs []string `json:"assetIds"`
+				}
+				if err := readJSON(ex.Request, &body); err != nil {
+					return err
+				}
+				tags, err := d.lookupTags(ctx, ex.Request, body.TagIDs)
+				if err != nil {
+					return err
+				}
+				ex.Set(tagKey{}, &tagChange{typ: typ, tags: tags, assets: body.AssetIDs})
 				return nil
-			}
-			var body struct {
-				TagIDs   []string `json:"tagIds"`
-				AssetIDs []string `json:"assetIds"`
-			}
-			if err := readJSON(ex.Request, &body); err != nil {
-				return err
-			}
-			tags, err := d.lookupTags(ctx, ex.Request, body.TagIDs)
-			if err != nil {
-				return err
-			}
-			ex.Set(tagKey{}, &tagChange{typ: events.TagAssigned, tags: tags, assets: body.AssetIDs})
-			return nil
-		},
-		Post: func(ex *proxy.Exchange) {
-			if ch, _ := ex.Get(tagKey{}).(*tagChange); ch != nil && ex.Status == http.StatusOK {
-				d.publishTags(ex.Request, ch)
-			}
-		},
+			},
+			Post: func(ex *proxy.Exchange) {
+				if ch, _ := ex.Get(tagKey{}).(*tagChange); ch != nil && ex.Status == http.StatusOK {
+					d.publishTags(ex.Request, ch)
+				}
+			},
+		}
 	}
 
 	return []proxy.Hook{
 		single("PUT /api/tags/{id}/assets", events.TagAssigned),
 		single("DELETE /api/tags/{id}/assets", events.TagRemoved),
-		bulk,
+		bulk("PUT /api/tags/assets", events.TagAssigned),
+		bulk("DELETE /api/tags/assets", events.TagRemoved),
 	}
 }
 

@@ -1,0 +1,8 @@
+id: e2e-tag-removed
+trigger:
+  on: tag.removed
+  if: 'trigger.data.tag.value startsWith "e2e-remove/"'
+steps:
+  - use: tag.assign
+    with:
+      tags: 'e2e-removed/{{ trigger.data.tag.name }}'

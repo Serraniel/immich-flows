@@ -18,27 +18,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Defines values for AlbumUserRole.
-const (
-	AlbumUserRoleEditor AlbumUserRole = "editor"
-	AlbumUserRoleOwner  AlbumUserRole = "owner"
-	AlbumUserRoleViewer AlbumUserRole = "viewer"
-)
-
-// Valid indicates whether the value is a known member of the AlbumUserRole enum.
-func (e AlbumUserRole) Valid() bool {
-	switch e {
-	case AlbumUserRoleEditor:
-		return true
-	case AlbumUserRoleOwner:
-		return true
-	case AlbumUserRoleViewer:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AssetOrder.
 const (
 	Asc  AssetOrder = "asc"
@@ -683,67 +662,67 @@ func (e PersonUserRole) Valid() bool {
 
 // Defines values for QueueName.
 const (
-	QueueNameBackgroundTask           QueueName = "backgroundTask"
-	QueueNameBackupDatabase           QueueName = "backupDatabase"
-	QueueNameDuplicateDetection       QueueName = "duplicateDetection"
-	QueueNameEditor                   QueueName = "editor"
-	QueueNameFaceDetection            QueueName = "faceDetection"
-	QueueNameFacialRecognition        QueueName = "facialRecognition"
-	QueueNameIntegrityCheck           QueueName = "integrityCheck"
-	QueueNameLibrary                  QueueName = "library"
-	QueueNameMetadataExtraction       QueueName = "metadataExtraction"
-	QueueNameMigration                QueueName = "migration"
-	QueueNameNotifications            QueueName = "notifications"
-	QueueNameOcr                      QueueName = "ocr"
-	QueueNameSearch                   QueueName = "search"
-	QueueNameSidecar                  QueueName = "sidecar"
-	QueueNameSmartSearch              QueueName = "smartSearch"
-	QueueNameStorageTemplateMigration QueueName = "storageTemplateMigration"
-	QueueNameThumbnailGeneration      QueueName = "thumbnailGeneration"
-	QueueNameVideoConversion          QueueName = "videoConversion"
-	QueueNameWorkflow                 QueueName = "workflow"
+	BackgroundTask           QueueName = "backgroundTask"
+	BackupDatabase           QueueName = "backupDatabase"
+	DuplicateDetection       QueueName = "duplicateDetection"
+	Editor                   QueueName = "editor"
+	FaceDetection            QueueName = "faceDetection"
+	FacialRecognition        QueueName = "facialRecognition"
+	IntegrityCheck           QueueName = "integrityCheck"
+	Library                  QueueName = "library"
+	MetadataExtraction       QueueName = "metadataExtraction"
+	Migration                QueueName = "migration"
+	Notifications            QueueName = "notifications"
+	Ocr                      QueueName = "ocr"
+	Search                   QueueName = "search"
+	Sidecar                  QueueName = "sidecar"
+	SmartSearch              QueueName = "smartSearch"
+	StorageTemplateMigration QueueName = "storageTemplateMigration"
+	ThumbnailGeneration      QueueName = "thumbnailGeneration"
+	VideoConversion          QueueName = "videoConversion"
+	Workflow                 QueueName = "workflow"
 )
 
 // Valid indicates whether the value is a known member of the QueueName enum.
 func (e QueueName) Valid() bool {
 	switch e {
-	case QueueNameBackgroundTask:
+	case BackgroundTask:
 		return true
-	case QueueNameBackupDatabase:
+	case BackupDatabase:
 		return true
-	case QueueNameDuplicateDetection:
+	case DuplicateDetection:
 		return true
-	case QueueNameEditor:
+	case Editor:
 		return true
-	case QueueNameFaceDetection:
+	case FaceDetection:
 		return true
-	case QueueNameFacialRecognition:
+	case FacialRecognition:
 		return true
-	case QueueNameIntegrityCheck:
+	case IntegrityCheck:
 		return true
-	case QueueNameLibrary:
+	case Library:
 		return true
-	case QueueNameMetadataExtraction:
+	case MetadataExtraction:
 		return true
-	case QueueNameMigration:
+	case Migration:
 		return true
-	case QueueNameNotifications:
+	case Notifications:
 		return true
-	case QueueNameOcr:
+	case Ocr:
 		return true
-	case QueueNameSearch:
+	case Search:
 		return true
-	case QueueNameSidecar:
+	case Sidecar:
 		return true
-	case QueueNameSmartSearch:
+	case SmartSearch:
 		return true
-	case QueueNameStorageTemplateMigration:
+	case StorageTemplateMigration:
 		return true
-	case QueueNameThumbnailGeneration:
+	case ThumbnailGeneration:
 		return true
-	case QueueNameVideoConversion:
+	case VideoConversion:
 		return true
-	case QueueNameWorkflow:
+	case Workflow:
 		return true
 	default:
 		return false
@@ -837,65 +816,6 @@ func (e UserStatus) Valid() bool {
 	}
 }
 
-// AlbumResponseDto defines model for AlbumResponseDto.
-type AlbumResponseDto struct {
-	// AlbumName Album name
-	AlbumName string `json:"albumName"`
-
-	// AlbumThumbnailAssetId Thumbnail asset ID
-	AlbumThumbnailAssetId *openapi_types.UUID `json:"albumThumbnailAssetId"`
-
-	// AlbumUsers First entry is always the album owner. Second entry is the auth user, if it differs from the owner. The rest are ordered alphabetically.
-	AlbumUsers []AlbumUserResponseDto `json:"albumUsers"`
-
-	// AssetCount Number of assets
-	AssetCount        int                            `json:"assetCount"`
-	ContributorCounts *[]ContributorCountResponseDto `json:"contributorCounts,omitempty"`
-
-	// CreatedAt Creation date
-	CreatedAt time.Time `json:"createdAt"`
-
-	// Description Album description
-	Description string `json:"description"`
-
-	// EndDate UTC representation of (local) end date (latest asset)
-	EndDate *time.Time `json:"endDate,omitempty"`
-
-	// HasSharedLink Has shared link
-	HasSharedLink bool `json:"hasSharedLink"`
-
-	// Id Album ID
-	Id openapi_types.UUID `json:"id"`
-
-	// IsActivityEnabled Activity feed enabled
-	IsActivityEnabled bool `json:"isActivityEnabled"`
-
-	// LastModifiedAssetTimestamp Last modified asset timestamp
-	LastModifiedAssetTimestamp *time.Time `json:"lastModifiedAssetTimestamp,omitempty"`
-
-	// Order Asset sort order
-	Order *AssetOrder `json:"order,omitempty"`
-
-	// Shared Is shared album
-	Shared bool `json:"shared"`
-
-	// StartDate UTC representation of (local) start date (earliest asset)
-	StartDate *time.Time `json:"startDate,omitempty"`
-
-	// UpdatedAt Last update date
-	UpdatedAt time.Time `json:"updatedAt"`
-}
-
-// AlbumUserResponseDto defines model for AlbumUserResponseDto.
-type AlbumUserResponseDto struct {
-	// Role Album user role
-	Role AlbumUserRole   `json:"role"`
-	User UserResponseDto `json:"user"`
-}
-
-// AlbumUserRole Album user role
-type AlbumUserRole string
-
 // ApiKeyCreateDto defines model for ApiKeyCreateDto.
 type ApiKeyCreateDto struct {
 	// Name API key name
@@ -910,8 +830,6 @@ type ApiKeyCreateResponseDto struct {
 	ApiKey ApiKeyResponseDto `json:"apiKey"`
 
 	// CreatedAt Creation date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	CreatedAt time.Time `json:"createdAt"`
 
 	// Id API key ID
@@ -927,16 +845,12 @@ type ApiKeyCreateResponseDto struct {
 	Secret string `json:"secret"`
 
 	// UpdatedAt Last update date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
 // ApiKeyResponseDto defines model for ApiKeyResponseDto.
 type ApiKeyResponseDto struct {
 	// CreatedAt Creation date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	CreatedAt time.Time `json:"createdAt"`
 
 	// Id API key ID
@@ -949,8 +863,6 @@ type ApiKeyResponseDto struct {
 	Permissions []Permission `json:"permissions"`
 
 	// UpdatedAt Last update date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
@@ -960,8 +872,6 @@ type AssetMetadataResponseDto struct {
 	Key string `json:"key"`
 
 	// UpdatedAt Last update date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	UpdatedAt time.Time `json:"updatedAt"`
 
 	// Value Metadata value (object)
@@ -1053,11 +963,8 @@ type AssetResponseDto struct {
 	Owner        *UserResponseDto `json:"owner,omitempty"`
 
 	// OwnerId Owner user ID
-	OwnerId openapi_types.UUID   `json:"ownerId"`
-	People  *[]PersonResponseDto `json:"people,omitempty"`
-
-	// Resized Is resized
-	Resized *bool                  `json:"resized,omitempty"`
+	OwnerId openapi_types.UUID     `json:"ownerId"`
+	People  *[]PersonResponseDto   `json:"people,omitempty"`
 	Stack   *AssetStackResponseDto `json:"stack,omitempty"`
 	Tags    *[]TagResponseDto      `json:"tags,omitempty"`
 
@@ -1122,55 +1029,24 @@ type BulkIdsDto struct {
 	Ids []openapi_types.UUID `json:"ids"`
 }
 
-// ContributorCountResponseDto defines model for ContributorCountResponseDto.
-type ContributorCountResponseDto struct {
-	// AssetCount Number of assets contributed
-	AssetCount int `json:"assetCount"`
-
-	// UserId User ID
-	UserId openapi_types.UUID `json:"userId"`
-}
-
 // DateFilter defines model for DateFilter.
 type DateFilter struct {
-	// Eq Example: 2024-01-01T00:00:00.000Z
-	Eq *time.Time `json:"eq,omitempty"`
-
-	// Gt Example: 2024-01-01T00:00:00.000Z
-	Gt *time.Time `json:"gt,omitempty"`
-
-	// Gte Example: 2024-01-01T00:00:00.000Z
+	Eq  *time.Time `json:"eq,omitempty"`
+	Gt  *time.Time `json:"gt,omitempty"`
 	Gte *time.Time `json:"gte,omitempty"`
-
-	// Lt Example: 2024-01-01T00:00:00.000Z
-	Lt *time.Time `json:"lt,omitempty"`
-
-	// Lte Example: 2024-01-01T00:00:00.000Z
+	Lt  *time.Time `json:"lt,omitempty"`
 	Lte *time.Time `json:"lte,omitempty"`
-
-	// Ne Example: 2024-01-01T00:00:00.000Z
-	Ne *time.Time `json:"ne,omitempty"`
+	Ne  *time.Time `json:"ne,omitempty"`
 }
 
 // DateFilterNullable defines model for DateFilterNullable.
 type DateFilterNullable struct {
-	// Eq Example: 2024-01-01T00:00:00.000Z
-	Eq *time.Time `json:"eq,omitempty"`
-
-	// Gt Example: 2024-01-01T00:00:00.000Z
-	Gt *time.Time `json:"gt,omitempty"`
-
-	// Gte Example: 2024-01-01T00:00:00.000Z
+	Eq  *time.Time `json:"eq,omitempty"`
+	Gt  *time.Time `json:"gt,omitempty"`
 	Gte *time.Time `json:"gte,omitempty"`
-
-	// Lt Example: 2024-01-01T00:00:00.000Z
-	Lt *time.Time `json:"lt,omitempty"`
-
-	// Lte Example: 2024-01-01T00:00:00.000Z
+	Lt  *time.Time `json:"lt,omitempty"`
 	Lte *time.Time `json:"lte,omitempty"`
-
-	// Ne Example: 2024-01-01T00:00:00.000Z
-	Ne *time.Time `json:"ne,omitempty"`
+	Ne  *time.Time `json:"ne,omitempty"`
 }
 
 // DuplicateResponseDto defines model for DuplicateResponseDto.
@@ -1314,14 +1190,10 @@ type MetadataSearchDto struct {
 	Country *string `json:"country,omitempty"`
 
 	// CreatedAfter Filter by creation date (after)
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreatedAfter *time.Time `json:"createdAfter,omitempty"`
 
 	// CreatedBefore Filter by creation date (before)
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreatedBefore *time.Time `json:"createdBefore,omitempty"`
 
@@ -1381,7 +1253,8 @@ type MetadataSearchDto struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Ocr *string `json:"ocr,omitempty"`
 
-	// Order Asset sort order
+	// Order Sort order
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Order   *AssetOrder  `json:"order,omitempty"`
 	OrderBy *SearchOrder `json:"orderBy,omitempty"`
 
@@ -1421,14 +1294,10 @@ type MetadataSearchDto struct {
 	TagIds *[]openapi_types.UUID `json:"tagIds,omitempty"`
 
 	// TakenAfter Filter by taken date (after)
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	TakenAfter *time.Time `json:"takenAfter,omitempty"`
 
 	// TakenBefore Filter by taken date (before)
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	TakenBefore *time.Time `json:"takenBefore,omitempty"`
 
@@ -1437,33 +1306,27 @@ type MetadataSearchDto struct {
 	ThumbnailPath *string `json:"thumbnailPath,omitempty"`
 
 	// TrashedAfter Filter by trash date (after)
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	TrashedAfter *time.Time `json:"trashedAfter,omitempty"`
 
 	// TrashedBefore Filter by trash date (before)
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	TrashedBefore *time.Time `json:"trashedBefore,omitempty"`
 
 	// Type Asset type
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Type *AssetTypeEnum `json:"type,omitempty"`
 
 	// UpdatedAfter Filter by update date (after)
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdatedAfter *time.Time `json:"updatedAfter,omitempty"`
 
 	// UpdatedBefore Filter by update date (before)
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdatedBefore *time.Time `json:"updatedBefore,omitempty"`
 
 	// Visibility Asset visibility
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Visibility *AssetVisibility `json:"visibility,omitempty"`
 
 	// WithDeleted Include deleted assets
@@ -1510,21 +1373,21 @@ type PeopleUserResponseDto struct {
 	AvatarColor UserAvatarColor `json:"avatarColor"`
 
 	// Email User email
-	Email openapi_types.Email `json:"email"`
+	Email string `json:"email"`
 
 	// Id User ID
 	Id openapi_types.UUID `json:"id"`
 
 	// Name User name
-	Name string `json:"name"`
+	Name *string `json:"name"`
 
 	// ProfileChangedAt Profile change date
 	ProfileChangedAt time.Time `json:"profileChangedAt"`
 
 	// ProfileImagePath Profile image path
-	ProfileImagePath string `json:"profileImagePath"`
+	ProfileImagePath *string `json:"profileImagePath"`
 
-	// Role Levels of access for managing people resources on behalf of another user.
+	// Role Access role
 	Role PersonUserRole `json:"role"`
 }
 
@@ -1534,7 +1397,7 @@ type Permission string
 // PersonOtherResponseDto defines model for PersonOtherResponseDto.
 type PersonOtherResponseDto struct {
 	BirthDate *string `json:"birthDate"`
-	Name      string  `json:"name"`
+	Name      *string `json:"name"`
 
 	// Role Levels of access for managing people resources on behalf of another user.
 	Role       PersonUserRole     `json:"role"`
@@ -1559,7 +1422,7 @@ type PersonResponseDto struct {
 	IsHidden bool `json:"isHidden"`
 
 	// Name Person name
-	Name        string                   `json:"name"`
+	Name        *string                  `json:"name"`
 	OtherPeople []PersonOtherResponseDto `json:"otherPeople"`
 
 	// SharedBy Users that gave the current user access to this person
@@ -1569,7 +1432,7 @@ type PersonResponseDto struct {
 	SharedWith []PeopleUserResponseDto `json:"sharedWith"`
 
 	// ThumbnailPath Thumbnail path
-	ThumbnailPath string `json:"thumbnailPath"`
+	ThumbnailPath *string `json:"thumbnailPath"`
 
 	// UpdatedAt Last update date
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
@@ -1612,23 +1475,11 @@ type QueueStatisticsDto struct {
 	Waiting int `json:"waiting"`
 }
 
-// SearchAlbumResponseDto defines model for SearchAlbumResponseDto.
-type SearchAlbumResponseDto struct {
-	// Count Number of albums in this page
-	Count  int                      `json:"count"`
-	Facets []SearchFacetResponseDto `json:"facets"`
-	Items  []AlbumResponseDto       `json:"items"`
-
-	// Total Total number of matching albums
-	Total int `json:"total"`
-}
-
 // SearchAssetResponseDto defines model for SearchAssetResponseDto.
 type SearchAssetResponseDto struct {
 	// Count Number of assets in this page
-	Count  int                      `json:"count"`
-	Facets []SearchFacetResponseDto `json:"facets"`
-	Items  []AssetResponseDto       `json:"items"`
+	Count int                `json:"count"`
+	Items []AssetResponseDto `json:"items"`
 
 	// NextCursor Cursor for the next page of results
 	NextCursor *string `json:"nextCursor"`
@@ -1636,26 +1487,6 @@ type SearchAssetResponseDto struct {
 	// NextPage Next page token
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	NextPage *string `json:"nextPage"`
-
-	// Total Total number of matching assets
-	Total int `json:"total"`
-}
-
-// SearchFacetCountResponseDto defines model for SearchFacetCountResponseDto.
-type SearchFacetCountResponseDto struct {
-	// Count Number of assets with this facet value
-	Count int `json:"count"`
-
-	// Value Facet value
-	Value string `json:"value"`
-}
-
-// SearchFacetResponseDto defines model for SearchFacetResponseDto.
-type SearchFacetResponseDto struct {
-	Counts []SearchFacetCountResponseDto `json:"counts"`
-
-	// FieldName Facet field name
-	FieldName string `json:"fieldName"`
 }
 
 // SearchFilter defines model for SearchFilter.
@@ -1743,7 +1574,6 @@ type SearchOrderField string
 
 // SearchResponseDto defines model for SearchResponseDto.
 type SearchResponseDto struct {
-	Albums SearchAlbumResponseDto `json:"albums"`
 	Assets SearchAssetResponseDto `json:"assets"`
 }
 
@@ -1809,7 +1639,7 @@ type TagBulkAssetsDto struct {
 
 // TagBulkAssetsResponseDto defines model for TagBulkAssetsResponseDto.
 type TagBulkAssetsResponseDto struct {
-	// Count Number of assets tagged
+	// Count Number of assets tagged/untagged
 	Count int `json:"count"`
 }
 
@@ -1873,17 +1703,13 @@ type UserAdminResponseDto struct {
 	ClusterGroupId openapi_types.UUID `json:"clusterGroupId"`
 
 	// CreatedAt Creation date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	CreatedAt time.Time `json:"createdAt"`
 
 	// DeletedAt Deletion date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	DeletedAt *time.Time `json:"deletedAt"`
 
 	// Email User email
-	Email openapi_types.Email `json:"email"`
+	Email string `json:"email"`
 
 	// Id User ID
 	Id openapi_types.UUID `json:"id"`
@@ -1893,16 +1719,16 @@ type UserAdminResponseDto struct {
 	License *UserLicense `json:"license"`
 
 	// Name User name
-	Name string `json:"name"`
+	Name *string `json:"name"`
 
 	// OauthId OAuth ID
-	OauthId string `json:"oauthId"`
+	OauthId *string `json:"oauthId"`
 
 	// ProfileChangedAt Profile change date
 	ProfileChangedAt time.Time `json:"profileChangedAt"`
 
 	// ProfileImagePath Profile image path
-	ProfileImagePath string `json:"profileImagePath"`
+	ProfileImagePath *string `json:"profileImagePath"`
 
 	// QuotaSizeInBytes Storage quota in bytes
 	QuotaSizeInBytes *int `json:"quotaSizeInBytes"`
@@ -1920,8 +1746,6 @@ type UserAdminResponseDto struct {
 	StorageLabel *string `json:"storageLabel"`
 
 	// UpdatedAt Last update date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
@@ -1931,8 +1755,6 @@ type UserAvatarColor string
 // UserLicense defines model for UserLicense.
 type UserLicense struct {
 	// ActivatedAt Activation date
-	//
-	// Example: 2024-01-01T00:00:00.000Z
 	ActivatedAt time.Time `json:"activatedAt"`
 
 	// ActivationKey Activation key
@@ -1948,19 +1770,19 @@ type UserResponseDto struct {
 	AvatarColor UserAvatarColor `json:"avatarColor"`
 
 	// Email User email
-	Email openapi_types.Email `json:"email"`
+	Email string `json:"email"`
 
 	// Id User ID
 	Id openapi_types.UUID `json:"id"`
 
 	// Name User name
-	Name string `json:"name"`
+	Name *string `json:"name"`
 
 	// ProfileChangedAt Profile change date
 	ProfileChangedAt time.Time `json:"profileChangedAt"`
 
 	// ProfileImagePath Profile image path
-	ProfileImagePath string `json:"profileImagePath"`
+	ProfileImagePath *string `json:"profileImagePath"`
 }
 
 // UserStatus User status
@@ -2271,7 +2093,7 @@ type ClientInterface interface {
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /tags/{id} (the `UpdateTag` operationId).
+	// Corresponds with PATCH /tags/{id} (the `UpdateTag` operationId).
 	UpdateTagWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateTag Update a tag
@@ -2280,7 +2102,7 @@ type ClientInterface interface {
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /tags/{id} (the `UpdateTag` operationId).
+	// Corresponds with PATCH /tags/{id} (the `UpdateTag` operationId).
 	UpdateTag(ctx context.Context, id openapi_types.UUID, body UpdateTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UntagAssetsWithBody Untag assets
@@ -2731,7 +2553,7 @@ func (c *Client) GetTagById(ctx context.Context, id openapi_types.UUID, reqEdito
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /tags/{id} (the `UpdateTag` operationId).
+// Corresponds with PATCH /tags/{id} (the `UpdateTag` operationId).
 func (c *Client) UpdateTagWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateTagRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -2750,7 +2572,7 @@ func (c *Client) UpdateTagWithBody(ctx context.Context, id openapi_types.UUID, c
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /tags/{id} (the `UpdateTag` operationId).
+// Corresponds with PATCH /tags/{id} (the `UpdateTag` operationId).
 func (c *Client) UpdateTag(ctx context.Context, id openapi_types.UUID, body UpdateTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateTagRequest(c.Server, id, body)
 	if err != nil {
@@ -3581,7 +3403,7 @@ func NewUpdateTagRequestWithBody(server string, id openapi_types.UUID, contentTy
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -3960,7 +3782,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /tags/{id} (the `UpdateTag` operationId).
+	// Corresponds with PATCH /tags/{id} (the `UpdateTag` operationId).
 	UpdateTagWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTagResponse, error)
 
 	// UpdateTagWithResponse Update a tag
@@ -3969,7 +3791,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /tags/{id} (the `UpdateTag` operationId).
+	// Corresponds with PATCH /tags/{id} (the `UpdateTag` operationId).
 	UpdateTagWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateTagJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTagResponse, error)
 
 	// UntagAssetsWithBodyWithResponse Untag assets
@@ -5153,7 +4975,7 @@ func (c *ClientWithResponses) GetTagByIdWithResponse(ctx context.Context, id ope
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /tags/{id} (the `UpdateTag` operationId).
+// Corresponds with PATCH /tags/{id} (the `UpdateTag` operationId).
 func (c *ClientWithResponses) UpdateTagWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTagResponse, error) {
 	rsp, err := c.UpdateTagWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -5168,7 +4990,7 @@ func (c *ClientWithResponses) UpdateTagWithBodyWithResponse(ctx context.Context,
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /tags/{id} (the `UpdateTag` operationId).
+// Corresponds with PATCH /tags/{id} (the `UpdateTag` operationId).
 func (c *ClientWithResponses) UpdateTagWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateTagJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTagResponse, error) {
 	rsp, err := c.UpdateTag(ctx, id, body, reqEditors...)
 	if err != nil {

@@ -11,7 +11,7 @@ Workflow automation for [Immich](https://immich.app). Runs as a drop-in proxy in
 - Hashes the **original** upload before any converter (e.g. [immich-upload-optimizer](https://github.com/miguelangel-nubla/immich-upload-optimizer)) touches it
 - Flow editor: YAML with completion and validation, or visual; both edit the same file
 - Bulk tag tools: rename, move (`XX` → `YY/XX`), merge
-- Targets the latest Immich major only (currently v3)
+- Targets the latest Immich major only (currently v4)
 
 ## Install
 

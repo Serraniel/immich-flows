@@ -148,6 +148,27 @@ func TestFlowOnTagAssigned(t *testing.T) {
 	}
 }
 
+// The Immich v4 web UI removes tags with the bulk endpoint.
+func TestFlowOnBulkTagRemoved(t *testing.T) {
+	c := adminClient(t)
+	c.connect()
+	id := c.upload("untagged.jpg", randomJPEG(t)).ID
+	c.waitIdle()
+	var tags []tagDTO
+	if s := c.json(http.MethodPut, "/api/tags", map[string]any{"tags": []string{"e2e-remove/sunset"}}, &tags); s != http.StatusOK || len(tags) != 1 {
+		t.Fatalf("upsert tags: %d %+v", s, tags)
+	}
+	body := map[string]any{"tagIds": []string{tags[0].ID}, "assetIds": []string{id}}
+	for _, method := range []string{http.MethodPut, http.MethodDelete} {
+		if s := c.json(method, "/api/tags/assets", body, nil); s != http.StatusOK {
+			t.Fatalf("%s: %d", method, s)
+		}
+		// Immich's sidecar jobs would restore a tag removed right after it was assigned.
+		c.waitIdle()
+	}
+	c.waitTags(id, []string{"e2e-removed/sunset"})
+}
+
 func TestManualRunBackfill(t *testing.T) {
 	c := adminClient(t)
 	c.json(http.MethodDelete, "/_flows/api/connection", nil, nil)

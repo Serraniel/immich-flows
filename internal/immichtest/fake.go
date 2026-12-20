@@ -200,7 +200,7 @@ func (f *Fake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		f.json(w, map[string]int{"count": len(body.AssetIDs)})
-	case r.Method == http.MethodPut && strings.HasPrefix(path, "/tags/"):
+	case r.Method == http.MethodPatch && strings.HasPrefix(path, "/tags/"):
 		var body struct{ Color string }
 		_ = json.NewDecoder(r.Body).Decode(&body)
 		t := f.tags[strings.TrimPrefix(path, "/tags/")]

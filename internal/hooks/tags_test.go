@@ -59,5 +59,10 @@ func TestTagEvents(t *testing.T) {
 		len(second.AssetIDs) != 2 {
 		t.Errorf("bulk: %+v %+v", first, second)
 	}
+
+	do(t, http.MethodDelete, srv.URL+"/api/tags/assets", fmt.Sprintf(`{"tagIds":[%q],"assetIds":[%q,%q]}`, anna, a1, a2))
+	if ev := rec.wait(t); ev.Type != events.TagRemoved || len(ev.AssetIDs) != 2 || ev.Data["tag"].(map[string]any)["value"] != "people/anna" {
+		t.Errorf("bulk remove: %+v", ev)
+	}
 	rec.none(t)
 }

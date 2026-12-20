@@ -20,7 +20,7 @@ services:
         condition: service_healthy
 
   immich-server:
-    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-v3}
+    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-v4}
     ports:
       - "${E2E_IMMICH_PORT:-22831}:2283" # direct access for tests that bypass the proxy
     environment:

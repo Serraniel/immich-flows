@@ -32,7 +32,7 @@ func TestNewAuthAndPath(t *testing.T) {
 	if err := Check(res, res.Body); err != nil {
 		t.Fatal(err)
 	}
-	if res.JSON200 == nil || !res.JSON200.IsAdmin || res.JSON200.Name != "A" {
+	if res.JSON200 == nil || !res.JSON200.IsAdmin || res.JSON200.Name == nil || *res.JSON200.Name != "A" {
 		t.Errorf("unexpected user: %+v", res.JSON200)
 	}
 }

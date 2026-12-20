@@ -101,7 +101,10 @@ func (a *Authenticator) Authenticate(r *http.Request) (*User, error) {
 	if err := immich.Check(res, res.Body); err != nil {
 		return nil, err
 	}
-	u := &User{ID: res.JSON200.Id.String(), Email: string(res.JSON200.Email), Name: res.JSON200.Name, IsAdmin: res.JSON200.IsAdmin}
+	u := &User{ID: res.JSON200.Id.String(), Email: res.JSON200.Email, IsAdmin: res.JSON200.IsAdmin}
+	if res.JSON200.Name != nil {
+		u.Name = *res.JSON200.Name
+	}
 
 	a.mu.Lock()
 	if len(a.cache) >= maxEntries {

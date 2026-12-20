@@ -1,6 +1,6 @@
 # Architecture
 
-## Integration options (Immich v3)
+## Integration options (Immich v4)
 
 | Option | Pre-conversion access | Triggers | Verdict |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ immich-server ── workflow step "Trigger Webhook" (core plugin) ── HTTP �
 | `asset.trashed`, `asset.deleted` | `DELETE /api/assets`, `POST /api/trash/empty` |
 | `asset.restored` | `POST /api/trash/restore`, `POST /api/trash/restore/assets` |
 | `duplicates.resolved` | `POST /api/duplicates/resolve` |
-| `tag.assigned`, `tag.removed` | `PUT/DELETE /api/tags/:id/assets`, `PUT /api/tags/assets` |
+| `tag.assigned`, `tag.removed` | `PUT/DELETE /api/tags/:id/assets`, `PUT/DELETE /api/tags/assets` |
 
 If Immich's trash is disabled, `DELETE /api/assets` deletes permanently but is reported as `asset.trashed`.
 
