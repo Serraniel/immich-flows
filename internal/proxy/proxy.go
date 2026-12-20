@@ -25,6 +25,11 @@ func New(upstream *url.URL, log *slog.Logger, hooks ...Hook) http.Handler {
 			r.SetURL(upstream)
 			r.SetXForwarded()
 			r.Out.Host = r.In.Host
+			// Immich rejects cross-origin requests by Sec-Fetch-Site or, without it (browsers omit it on
+			// plain HTTP), by comparing Origin with Host, which later proxies may have replaced.
+			if r.In.Header.Get("Sec-Fetch-Site") == "" && sameOrigin(r.In) {
+				r.Out.Header.Set("Sec-Fetch-Site", "same-origin")
+			}
 			if ex := exchangeFrom(r.In.Context()); ex != nil && len(ex.post) > 0 {
 				// Hooks need to read the response. Without a client value the transport negotiates gzip and decompresses transparently.
 				r.Out.Header.Del("Accept-Encoding")
@@ -60,4 +65,10 @@ func New(upstream *url.URL, log *slog.Logger, hooks ...Hook) http.Handler {
 
 	mux.Handle("/", p.rp)
 	return mux
+}
+
+// sameOrigin reports whether the request's Origin is the host it was sent to.
+func sameOrigin(r *http.Request) bool {
+	u, err := url.Parse(r.Header.Get("Origin"))
+	return err == nil && u.Host != "" && u.Host == r.Host
 }

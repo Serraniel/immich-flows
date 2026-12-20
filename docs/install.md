@@ -54,7 +54,7 @@ nginx (see also [Immich's guide](https://docs.immich.app/administration/reverse-
 location / {
     proxy_pass http://immich-flows:2283;
     proxy_http_version 1.1;
-    proxy_set_header Host $host;
+    proxy_set_header Host $http_host;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
     proxy_set_header X-Forwarded-Proto $scheme;
@@ -64,7 +64,7 @@ location / {
 }
 ```
 
-immich-flows passes `Host` through and sets `X-Forwarded-*`. Uploads and downloads are streamed, not buffered.
+The reverse proxy must pass the original `Host` including the port; otherwise Immich ≥ v4 rejects web requests with `403 Cross-origin request blocked`. immich-flows passes `Host` through and sets `X-Forwarded-*`. Uploads and downloads are streamed, not buffered.
 
 ## Assets added outside immich-flows
 
