@@ -55,3 +55,38 @@ func TestUpstreamDown(t *testing.T) {
 		t.Errorf("status %d", rec.Code)
 	}
 }
+
+func TestSameOrigin(t *testing.T) {
+	for _, tc := range []struct {
+		name, origin, site, want string
+	}{
+		{"same origin", "http://photos.local:2270", "", "same-origin"},
+		{"no origin", "", "", ""},
+		{"other host", "http://evil.example", "", ""},
+		{"other port", "http://photos.local", "", ""},
+		{"opaque origin", "null", "", ""},
+		{"invalid origin", "http://%zz", "", ""},
+		{"client value kept", "http://photos.local:2270", "cross-site", "cross-site"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got := "not forwarded"
+			up := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+				got = r.Header.Get("Sec-Fetch-Site")
+			}))
+			defer up.Close()
+			u, _ := url.Parse(up.URL)
+
+			req := httptest.NewRequest(http.MethodPost, "http://photos.local:2270/api/search/metadata", nil)
+			if tc.origin != "" {
+				req.Header.Set("Origin", tc.origin)
+			}
+			if tc.site != "" {
+				req.Header.Set("Sec-Fetch-Site", tc.site)
+			}
+			New(u, slog.New(slog.DiscardHandler)).ServeHTTP(httptest.NewRecorder(), req)
+			if got != tc.want {
+				t.Errorf("Sec-Fetch-Site = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
