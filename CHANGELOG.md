@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/Serraniel/immich-flows/compare/v0.2.5...v0.3.0) (2026-12-20)
+
+
+### Features
+
+* support Immich v4 ([#148](https://github.com/Serraniel/immich-flows/issues/148)) ([4a86cd7](https://github.com/Serraniel/immich-flows/commit/4a86cd7633f139823d500cc054b47bd4f6b822c1)), refs [#146](https://github.com/Serraniel/immich-flows/issues/146)
+
+
+### Bug Fixes
+
+* **proxy:** mark same-origin requests for Immich v4 ([#145](https://github.com/Serraniel/immich-flows/issues/145)) ([862885f](https://github.com/Serraniel/immich-flows/commit/862885fd1a8c2fd60c9bdd552a1edc6e9810019e)), refs [#144](https://github.com/Serraniel/immich-flows/issues/144)
+
 ## [0.2.5](https://github.com/Serraniel/immich-flows/compare/v0.2.4...v0.2.5) (2026-12-19)
 
 
