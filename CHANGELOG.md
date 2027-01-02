@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/Serraniel/immich-flows/compare/v0.3.0...v0.3.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** bump the web group in /web with 3 updates ([#150](https://github.com/Serraniel/immich-flows/issues/150)) ([427a7a6](https://github.com/Serraniel/immich-flows/commit/427a7a64b0ba792b749792672c95197c2be8ec3d))
+* **deps:** bump the web group in /web with 3 updates ([#157](https://github.com/Serraniel/immich-flows/issues/157)) ([921ee45](https://github.com/Serraniel/immich-flows/commit/921ee45e6c5152d080af7a2d24ca667bf26c7c6c))
+
 ## [0.3.0](https://github.com/Serraniel/immich-flows/compare/v0.2.5...v0.3.0) (2026-12-20)
 
 
